@@ -20,10 +20,23 @@ interna de gestión para una empresa de arquitectura y construcción.
 - **Base de datos / backend:** Supabase (PostgreSQL)
 - **Estructura:** `src/` con import alias `@/*`, ESLint configurado.
 
-> **Conexión a Supabase:** todavía NO está conectado a un Supabase real. El código
-> y las migraciones se dejan listos; las llaves de conexión las provee el dueño
-> del proyecto más adelante. No inventar ni hardcodear credenciales. Usar variables
-> de entorno (`.env*`, que está en `.gitignore`).
+> **Conexión a Supabase:** ✅ la base de datos real YA existe.
+> - **Project ref:** `kywthkgfiuppeyddlfaz` (region `us-east-2`, Postgres 17).
+> - **URL:** `https://kywthkgfiuppeyddlfaz.supabase.co`.
+> - **Estado del esquema:** 15 tablas creadas, RLS activo en TODAS.
+>   - 3 tablas reservadas (`proyecto_honorarios`, `cuentas_por_pagar`, `activos_fijos`)
+>     con políticas funcionando.
+>   - 12 tablas cerradas sin políticas aún → **deny-by-default a propósito**.
+>   - Vista `v_regla_de_oro` corregida con `security_invoker=true`.
+> - **Cliente:** scaffolding en `src/lib/supabase/` (`client.ts`, `server.ts`,
+>   `proxy.ts`) usando `@supabase/ssr`. La seguridad vive en RLS, no en el cliente.
+> - **Credenciales:** NUNCA inventar ni hardcodear. Solo variables de entorno.
+>   La URL es pública (ya en `.env.local`); la anon/publishable key la pega el
+>   dueño desde el dashboard. `.env*` está en `.gitignore`. La `service_role`
+>   nunca se expone al cliente ni se prefija con `NEXT_PUBLIC_`.
+> - **Tipos TS:** `src/lib/supabase/database.types.ts` es un **stub temporal** —
+>   regenerar con `generate_typescript_types` (MCP) o `npx supabase gen types
+>   typescript --project-id kywthkgfiuppeyddlfaz`.
 
 ---
 
